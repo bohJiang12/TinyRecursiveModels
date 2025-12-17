@@ -1,0 +1,11 @@
+# Experiment: H_cycles=3, L_cycles=6 (BASELINE)
+defaults:
+  - cfg_sat_pretrain
+  - _self_
+
+arch:
+  H_cycles: 3
+  L_cycles: 6
+
+checkpoint_path: ${oc.env:CHECKPOINT_BASE,checkpoints}/sat-trm-h3_l6
+run_name: h3-l6-baseline

@@ -1,0 +1,11 @@
+# Experiment: H_cycles=2, L_cycles=8
+defaults:
+  - cfg_sat_pretrain
+  - _self_
+
+arch:
+  H_cycles: 2
+  L_cycles: 8
+
+checkpoint_path: ${oc.env:CHECKPOINT_BASE,checkpoints}/sat-trm-h2_l8
+run_name: h2-l8

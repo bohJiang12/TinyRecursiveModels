@@ -1,0 +1,36 @@
+# SAT-specific TRM architecture configuration
+# Based on trm.yaml with adaptations for SAT solving
+
+name: recursive_reasoning.trm@TinyRecursiveReasoningModel_ACTV1
+loss:
+  name: losses@ACTLossHead
+  loss_type: stablemax_cross_entropy
+
+# ACT (Adaptive Computation Time) parameters
+halt_exploration_prob: 0.1   # Exploration probability during training
+halt_max_steps: 16           # Maximum reasoning steps (may need tuning for harder SAT)
+
+# Hierarchical reasoning cycles
+H_cycles: 3   # High-level reasoning iterations
+L_cycles: 6   # Low-level processing iterations per H-cycle
+
+# Layer configuration
+H_layers: 0   # Not used in current TRM
+L_layers: 2   # Number of transformer layers
+
+# Model dimensions
+hidden_size: 512
+num_heads: 8
+expansion: 4   # SwiGLU MLP expansion factor
+
+# Puzzle embeddings
+puzzle_emb_ndim: ${.hidden_size}   # Match hidden_size (512)
+puzzle_emb_len: 16                  # Number of puzzle embedding tokens prepended to sequence
+
+# Position encodings and dtype
+pos_encodings: rope       # Rotary Position Embeddings
+forward_dtype: bfloat16   # Use bfloat16 for memory efficiency on A6000
+
+# Architecture variants
+mlp_t: False              # Use transformer (not MLP) on L level
+no_ACT_continue: True     # Simplified ACT loss (only halt, no continue)

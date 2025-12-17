@@ -1,0 +1,53 @@
+# SAT training configuration for TinyRecursiveModels
+
+defaults:
+  - arch: sat_trm
+  - _self_
+
+hydra:
+  output_subdir: null
+
+# Data paths (update these paths on remote server)
+data_paths: ['data']       # Will use train/ subdirectory
+data_paths_test: ['data'] # Will use test/ subdirectory (dev set for evaluation)
+
+# Evaluators
+evaluators:
+  - name: sat@SAT  # SAT-specific metrics (token/exact/satisfiability accuracy)
+
+# Hyperparams - Training
+global_batch_size: 128    # Total batch size across all GPUs (128 per GPU with 2xA6000)
+epochs: 50             # Number of epochs
+eval_interval: 10       # Evaluate every 5000 steps
+min_eval_interval: 0      # Start eval from beginning
+checkpoint_every_eval: True
+
+# Hyperparams - Optimizer
+lr: 1e-4                  # Learning rate for model parameters (AdamATan2)
+lr_min_ratio: 1.0         # Minimum LR ratio (1.0 = no decay, can reduce to 0.1 for decay)
+lr_warmup_steps: 2000     # Warmup steps for learning rate
+
+# Standard hyperparameter settings for LM (following Llama)
+beta1: 0.9
+beta2: 0.95
+weight_decay: 0.1
+
+# Hyperparams - Puzzle embeddings
+puzzle_emb_lr: 1e-2       # Learning rate for puzzle embeddings (SignSGD)
+puzzle_emb_weight_decay: 0.1
+
+# Random seed
+seed: 0
+
+# EMA (Exponential Moving Average) - disabled by default
+ema: False
+ema_rate: 0.999
+
+# Weight freezing - disabled (train full model)
+freeze_weights: False     # If True, only train puzzle embeddings
+
+# Checkpointing and logging
+project_name: sat-solving  # WandB project name
+run_name: null             # WandB run name (auto-generated if null)
+checkpoint_path: /localcache/bohanjiang/trm/checkpoints/sat-trm  # Path to save checkpoints
+load_checkpoint: null      # Path to load checkpoint from (e.g., .../step_5000 to resume training)
